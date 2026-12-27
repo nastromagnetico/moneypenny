@@ -1,4 +1,4 @@
-<title>Sergente Moneypenny Stazione v12</title>
+<title>Sergente Moneypenny Stazione v13</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Prototipo di gioco musicale per ragazzi delle medie: una corsa in pseudo-3D su tre corsie in una stazione ferroviaria, in stile endless runner. Si raccolgono note, si sceglie la corsia della risposta giusta ai cancelli con domande di teoria e si battono i colpi a tempo su un ritmo. Simile a Subway Surfers, con grafica a colori piatti disegnata in canvas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800&display=swap">
@@ -120,11 +120,21 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
 .bar .v{position:absolute;top:-16px;font:800 12px var(--fb);left:0;right:0;text-align:center}.bar .l{position:absolute;bottom:-20px;font:700 11px var(--fb);color:var(--muted);left:0;right:0;text-align:center}
 .hb{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;margin:4px 0;font-size:14px}.hb b{display:block;height:12px;border-radius:6px}.hb em{font-style:normal;font-weight:800;text-align:right}
 
+.card.info{max-width:460px;max-height:100%;overflow:auto}.inf{margin:0 0 10px}.inf b{font:800 16px var(--fd);color:var(--brass)}.inf p{margin:2px 0 0;font-size:16px}.inf.now{background:var(--panel2);border-radius:12px;padding:8px 10px}
+.ad{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--text);overflow:auto;padding-block:max(8px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.ad[hidden]{display:none}.ad-in{max-width:880px;margin:0 auto}.ad-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.ad h2{margin:6px 0}.ad h3{font:800 22px var(--fd);margin:12px 0 4px}.ad h4{font:800 16px var(--fd);color:var(--brass);margin:16px 0 6px}
+.ad-b{font:800 15px var(--fb);min-height:42px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--text)}.ad-b.on,.ad-b.pri{background:var(--brass);border-color:var(--brass);color:var(--brassink)}.ad-b.dang{background:#8c2a20;border-color:var(--coral)}.ad-b:disabled{opacity:.45}
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.ad-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.ad input:not([type=checkbox]),.ad select,.ad textarea{font:16px var(--fb);background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;max-width:100%}.ad textarea{width:100%}.ad code{background:var(--panel);padding:2px 6px;border-radius:6px;word-break:break-all}
+.ad-tw{overflow-x:auto;border:2px solid var(--line);border-radius:12px}.ad table{border-collapse:collapse;width:100%;min-width:430px}.ad th{text-align:left;font:800 13px var(--fb);color:var(--muted);padding:8px 10px;background:var(--panel)}.ad td{padding:10px;border-top:1px solid var(--line)}.ad tr[data-e]{cursor:pointer}.ad tr[data-e]:hover,.ad tr[data-e]:focus{background:var(--panel2);outline:none}.ad tr.off{opacity:.55}
+.ad-n{color:var(--muted);font-size:14px;margin:6px 0}.ad-msg{background:var(--panel2);border-left:4px solid var(--mint);padding:8px 12px;border-radius:8px}.ad-kpi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.ad-kpi div{flex:1 1 100px;background:var(--panel);border-radius:12px;padding:10px;font-size:14px;color:var(--muted)}.ad-kpi b{display:block;font:800 26px var(--fd);color:var(--text)}
+.ad-form{display:grid;gap:10px;max-width:460px}.ad-form label{display:grid;gap:4px;font-weight:800;font-size:14px;color:var(--muted)}.ad-ck{display:flex!important;gap:8px;align-items:center;font-size:16px!important;color:var(--text)!important}.ad-ck input{width:22px;height:22px}.ad-row{display:flex;gap:8px;flex-wrap:wrap}.ad-del{border:2px solid var(--coral);border-radius:12px;padding:8px 12px}.ad-del summary{cursor:pointer;font-weight:800;color:var(--coral)}
+
 </style>
 
 <div class="app">
 <header class="top">
-  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 12 · 27 dicembre 2026, ore 10:47</small></div>
+  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 13 · 27 dicembre 2026, ore 19:04</small></div>
   <button class="btn" id="bset" type="button" aria-expanded="false">Impostazioni</button>
 </header>
 <div class="settings" id="settings" hidden>
@@ -142,6 +152,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
     <span class="n" id="coins" aria-label="Note raccolte">♪ 0</span>
     <span class="bst" id="boost" hidden>⚡<span><i id="boostfill"></i></span></span>
     <span class="prog" role="progressbar" aria-label="Percorso"><i id="prog"></i></span>
+    <button class="pbtn" id="infob" type="button" aria-label="Come si gioca" hidden>?</button>
     <button class="pbtn" id="pause" type="button">Pausa</button>
   </div>
   <div class="qbox" id="qbox" hidden><p id="qtext"></p><div class="chips" id="chips"></div><p class="fact" id="fact" hidden></p><div class="rrow"><span class="rbar"><i id="rbar"></i></span><button class="btn primary small" id="via" type="button">Via!</button></div></div>
@@ -182,6 +193,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
 
 </div>
 
+<div class="ad" id="adm" hidden role="dialog" aria-label="Area admin"></div>
 <script src="config.js" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
@@ -717,10 +729,10 @@ function drawPrev(){const c=$('#avprev');if(!c)return;Avatar.setScale(.6);const 
 function startScreen(){
   state='start';$('#qbox').hidden=true;$('#pad').hidden=true;ctlShow();
   const s=$('#screen');s.hidden=false;
-  s.innerHTML=`<div class="card"><h1>Stazione Solfeggio</h1>${PROFILO?`<p class="hello">Ciao${PROFILO.profilo.nome?', <b>'+esc(PROFILO.profilo.nome)+'</b>':''}!</p>`:(ONLINE?'':'<p class="how">Modalità prova: le risposte non vengono registrate.</p>')}<p>Corri sui binari, raccogli le note e scegli la corsia della risposta giusta. A metà strada c’è un tratto da battere a tempo. Il fulmine dorato ti dà una spinta di velocità per qualche secondo: attento ai carrelli!</p><p class="legend"><span><b>♪</b> croma = 1 punto</span><span><b>♩</b> semiminima = 2 punti</span></p><p class="how">Comandi: scorri il dito a destra e a sinistra, tocca le frecce, oppure usa le frecce della tastiera. Anche toccando una risposta in alto l’avatar cambia corsia.</p><div class="pvrow"><canvas id="avprev" width="192" height="224" aria-label="Il tuo avatar"></canvas><button class="btn" id="chg" type="button">Cambia avatar</button></div><div class="row"><button class="btn primary" id="go" type="button">Corri</button></div>${PROFILO?'<div class="row"><button class="btn" id="diary" type="button">Il mio diario</button><button class="btn" id="logout" type="button">Cambia account</button></div>':''}</div>`;
+  s.innerHTML=`<div class="card"><h1>Stazione Solfeggio</h1>${PROFILO?`<p class="hello">Ciao${PROFILO.profilo.nome?', <b>'+esc(PROFILO.profilo.nome)+'</b>':''}!</p>`:(ONLINE?'':'<p class="how">Modalità prova: le risposte non vengono registrate.</p>')}<p>Corri sui binari, raccogli le note e scegli la corsia della risposta giusta. A metà strada c’è un tratto da battere a tempo. Il fulmine dorato ti dà una spinta di velocità per qualche secondo: attento ai carrelli!</p><p class="legend"><span><b>♪</b> croma = 1 punto</span><span><b>♩</b> semiminima = 2 punti</span></p><p class="how">Comandi: scorri il dito a destra e a sinistra, tocca le frecce, oppure usa le frecce della tastiera. Anche toccando una risposta in alto l’avatar cambia corsia.</p><div class="pvrow"><canvas id="avprev" width="192" height="224" aria-label="Il tuo avatar"></canvas><button class="btn" id="chg" type="button">Cambia avatar</button></div><div class="row"><button class="btn primary" id="go" type="button">Corri</button><button class="btn" id="info2" type="button">Come si gioca</button></div>${PROFILO?'<div class="row"><button class="btn" id="diary" type="button">Il mio diario</button><button class="btn" id="logout" type="button">Cambia account</button>'+(PROFILO.profilo.ruolo==='admin'?'<button class="btn" id="adminb" type="button">Area admin</button>':'')+'</div>':''}</div>`;
   drawPrev();$('#chg').onclick=()=>Avatar.open(startScreen);
   $('#go').onclick=newRun;$('#go').focus({preventScroll:true});
-  if(PROFILO){$('#diary').onclick=()=>diaryScreen(startScreen);$('#logout').onclick=logout}
+  $('#info2').onclick=infoOpen;if(PROFILO){$('#diary').onclick=()=>diaryScreen(startScreen);$('#logout').onclick=logout;if($('#adminb'))$('#adminb').onclick=openAdmin}
 }
 function endRun(){
   state='end';$('#qbox').hidden=true;$('#pad').hidden=true;ctlShow();faceT=99;faceExp='cheer';sfx.yes();
@@ -779,7 +791,7 @@ function uuid(){try{return crypto.randomUUID()}catch(e){return 's'+Date.now().to
 function salvaCorsa(g){
   if(!ONLINE||!PROFILO||S.saved)return;S.saved=true;
   const coda=LS('sm_coda')||[];
-  coda.push({sessione:{id:uuid(),inizio:new Date(S.t0).toISOString(),durata_s:Math.round((Date.now()-S.t0)/1000),mondo:'Stazione Solfeggio',punti:S.coins,cancelli_giusti:g,ritmo_ok:S.rOk,ritmo_tot:S.rTot,versione:'12'},risposte:S.log.slice()});
+  coda.push({sessione:{id:uuid(),inizio:new Date(S.t0).toISOString(),durata_s:Math.round((Date.now()-S.t0)/1000),mondo:'Stazione Solfeggio',punti:S.coins,cancelli_giusti:g,ritmo_ok:S.rOk,ritmo_tot:S.rTot,versione:'13'},risposte:S.log.slice()});
   LS('sm_coda',coda);flushCoda()}
 let sending=false;
 async function flushCoda(){
@@ -804,13 +816,15 @@ function etichetta(k){
   if(t==='ritmo')return 'Ritmo a tempo';
   return k}
 const colPct=p=>p>=80?'#5fd6a0':p>=50?'#e6ab3c':'#ff7b69';
+const htmlSett=d=>'<div class="bars" role="img" aria-label="Percentuale di risposte giuste per settimana">'+d.settimane.map(w=>{const p=Math.round(w.ok/w.tot*100),dt=String(w.sett).slice(8,10)+'/'+String(w.sett).slice(5,7);return `<div class="bar"><span class="v">${p}%</span><i style="height:${Math.max(4,p)}%;background:${colPct(p)}"></i><span class="l">${dt}</span></div>`}).join('')+'</div>';
+const htmlArg=arr=>arr.map(a=>{const p=a.tot?Math.round(a.ok/a.tot*100):0;return `<div class="hb"><span>${esc(a.argomento||'Altro')}</span><b style="width:${Math.max(4,p)}%;background:${colPct(p)}"></b><em>${p}%</em></div>`}).join('');
 function diaryScreen(back){
   const d=DIARIO,s=$('#screen');s.hidden=false;state='start';
   let h='<div class="card diary"><h2>Il mio diario</h2>';
   if(!d||!d.totale)h+='<p>Gioca qualche corsa: qui vedrai i tuoi progressi e le domande da ripassare.</p>';
   else{
-    h+='<h3>Progressi, settimana per settimana</h3><div class="bars" role="img" aria-label="Percentuale di risposte giuste per settimana">'+d.settimane.map(w=>{const p=Math.round(w.ok/w.tot*100),dt=String(w.sett).slice(8,10)+'/'+String(w.sett).slice(5,7);return `<div class="bar"><span class="v">${p}%</span><i style="height:${Math.max(4,p)}%;background:${colPct(p)}"></i><span class="l">${dt}</span></div>`}).join('')+'</div>';
-    h+='<h3>Per argomento</h3>'+d.argomenti.map(a=>{const p=Math.round(a.ok/a.tot*100);return `<div class="hb"><span>${esc(a.argomento||'Altro')}</span><b style="width:${Math.max(4,p)}%;background:${colPct(p)}"></b><em>${p}%</em></div>`}).join('');
+    h+='<h3>Progressi, settimana per settimana</h3>'+htmlSett(d);
+    h+='<h3>Per argomento</h3>'+htmlArg(d.argomenti);
     h+='<h3>Da ripassare (errori che tornano)</h3>'+(d.ricorrenti.length?'<ul>'+d.ricorrenti.slice(0,8).map(r=>`<li>${esc(etichetta(r.chiave))} <small>(sbagliata ${r.err} volte su ${r.tot})</small></li>`).join('')+'</ul>':'<p>Nessun errore ricorrente. Bravo!</p>');
     h+='<h3>Ultimi errori</h3>'+(d.recenti.length?'<ul>'+d.recenti.slice(0,6).map(r=>`<li>${esc(etichetta(r.chiave))}</li>`).join('')+'</ul>':'<p>Nessuno di recente.</p>')}
   h+='<div class="row"><button class="btn primary" id="dback" type="button">Indietro</button></div></div>';
@@ -820,8 +834,116 @@ function boot(){
   SESS=LS('sm_sess');const c=LS('sm_prof');
   if(SESS&&c){applyProfilo(c);startScreen();aggiornaProfilo().then(()=>{if(state==='start'&&PROFILO&&!$('#screen').hidden&&$('#go'))startScreen()});flushCoda()}
   else loginScreen()}
+
+/* ---------- INFO: come si gioca ---------- */
+let infoPrev=null,infoT0=0;
+function infoOpen(){
+  const inRun=state==='play'&&mode==='run';
+  const ora=curGate&&curGate.phase===1?'q':'n';
+  const V=[['q','Domanda','Ogni risposta ha il suo simbolo e la sua corsia. Spostati (frecce, tastiera o dito che scorre) nella corsia della risposta che credi giusta e premi “Via!”. Il cancello la controlla: verde = giusta, rossa = sbagliata.'],
+    ['n','Note','Raccogli le note: la croma ♪ vale 1 punto, la semiminima ♩ ne vale 2. Evita i carrelli.'],
+    ['t','Turbo','Il fulmine ⚡ ti fa correre veloce per pochi secondi. Un carrello lo ferma.'],
+    ['r','Ritmo','A metà strada tocca il pulsante (o la barra spaziatrice) quando le note arrivano sull’anello dorato. Il rosso vuol dire fuori tempo: ti basta rimetterti a tempo.'],
+    ['m','Memoria','Se compare una parola o un numero, ricordali: più avanti c’è un cancello che te li chiede.']];
+  V.sort((a,b)=>(b[0]===ora)-(a[0]===ora));
+  if(inRun){infoPrev=paused;paused=true;infoT0=tAnim}else infoPrev=null;
+  const s=$('#screen');s.hidden=false;
+  s.innerHTML=`<div class="card info"><h2>Come si gioca</h2>${V.map(v=>`<div class="inf${v[0]===ora?' now':''}"><b>${v[1]}</b><p>${v[2]}</p></div>`).join('')}<div class="row"><button class="btn primary" id="infook" type="button">Ho capito</button></div></div>`;
+  $('#infook').onclick=infoClose;$('#infook').focus({preventScroll:true})}
+function infoClose(){
+  if(infoPrev!==null){paused=infoPrev;if(curGate&&curGate.phase===1)readEnd+=tAnim-infoT0;$('#screen').hidden=true;infoPrev=null}
+  else startScreen()}
+$('#infob').onclick=infoOpen;
+
+/* ---------- area admin ---------- */
+const AD={tab:'allievi',lista:null,cl:'',q:'',msg:''};
+const adE=x=>esc(String(x==null?'':x));
+const ERR={email_non_valida:'Email non valida.',non_su_te_stesso:'Non puoi farlo sul tuo account.',non_un_admin:'Un admin non si elimina da qui.',rete:'Nessuna connessione.',non_admin:'Solo gli admin possono farlo.',non_trovato:'Allievo non trovato.',non_autorizzato:'Sessione scaduta: esci e rientra.'};
+const adErr=r=>ERR[r&&r.errore]||'Qualcosa non ha funzionato.';
+async function adApi(az,extra){try{return await api(az,extra)}catch(e){return{ok:false,errore:'rete'}}}
+const adData=ms=>ms?new Date(ms).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'}):'mai';
+function openAdmin(){$('#adm').hidden=false;AD.tab='allievi';AD.msg='';adRender()}
+function closeAdmin(){$('#adm').hidden=true}
+function adRender(){
+  const a=$('#adm');
+  a.innerHTML=`<div class="ad-in"><div class="ad-top"><h2>Area admin</h2><button class="ad-b" id="adx" type="button">Chiudi</button></div><div class="ad-tabs" role="tablist">${[['allievi','Allievi'],['classe','Risultati'],['anno','Nuovo anno']].map(([k,l])=>`<button class="ad-b${AD.tab===k?' on':''}" data-t="${k}" role="tab" aria-selected="${AD.tab===k}" type="button">${l}</button>`).join('')}</div><div id="adbody" aria-live="polite"></div></div>`;
+  $('#adx').onclick=closeAdmin;
+  a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{AD.tab=b.dataset.t;AD.msg='';adRender()});
+  ({allievi:adAllievi,classe:adClasse,anno:adAnno})[AD.tab]()}
+async function adCarica(){
+  if(AD.lista)return true;
+  $('#adbody').innerHTML='<p>Caricamento…</p>';
+  const r=await adApi('admin_allievi');
+  if(!r.ok){$('#adbody').innerHTML=`<p class="err">${adE(adErr(r))}</p>`;return false}
+  AD.lista=r.allievi;return true}
+async function adAllievi(){
+  if(!await adCarica())return;
+  const b=$('#adbody'),cl=[...new Set(AD.lista.map(a=>a.classe).filter(Boolean))].sort(),q=AD.q.toLowerCase();
+  const rows=AD.lista.filter(a=>a.ruolo!=='admin'&&(!AD.cl||a.classe===AD.cl)&&(!q||(a.nome+' '+a.cognome+' '+a.email).toLowerCase().includes(q))).sort((x,y)=>(x.classe+x.cognome).localeCompare(y.classe+y.cognome));
+  b.innerHTML=`<div class="ad-bar"><select id="adcl" aria-label="Classe"><option value="">Tutte le classi</option>${cl.map(c=>`<option${c===AD.cl?' selected':''}>${adE(c)}</option>`).join('')}</select><input id="adq" type="search" placeholder="Cerca nome o email" aria-label="Cerca" value="${adE(AD.q)}"><button class="ad-b" id="adnew" type="button">+ Nuovo allievo</button><button class="ad-b" id="adimp" type="button">Importa elenco</button></div>${AD.msg?`<p class="ad-msg">${adE(AD.msg)}</p>`:''}<div class="ad-tw"><table><thead><tr><th>Allievo</th><th>Cl.</th><th>Liv.</th><th>Giuste</th><th>Ultima</th></tr></thead><tbody>${rows.map(a=>`<tr data-e="${adE(a.email)}" tabindex="0"${a.attivo?'':' class="off"'}><td>${adE(a.cognome)} ${adE(a.nome)}${a.attivo?'':' <small>(disattivato)</small>'}${(a.tempo_extra||a.carattere_leggibile||a.meno_movimento)?' <small title="adattamenti attivi">✚</small>':''}</td><td>${adE(a.classe)}</td><td>${a.livello}</td><td>${a.risposte?Math.round(a.giuste/a.risposte*100)+'%':'–'}</td><td>${adData(a.ultima)}</td></tr>`).join('')||'<tr><td colspan="5">Nessun allievo.</td></tr>'}</tbody></table></div><p class="ad-n">${rows.length} allievi. ✚ = adattamenti attivi.</p>`;
+  $('#adcl').onchange=e=>{AD.cl=e.target.value;adAllievi()};
+  $('#adq').onchange=e=>{AD.q=e.target.value;adAllievi()};
+  $('#adnew').onclick=()=>adForm(null);$('#adimp').onclick=adImporta;
+  b.querySelectorAll('tr[data-e]').forEach(tr=>{tr.onclick=()=>adDett(tr.dataset.e);tr.onkeydown=e=>{if(e.key==='Enter')adDett(tr.dataset.e)}})}
+function adFormHTML(a){
+  const n=!a;a=a||{nome:'',cognome:'',email:'',classe:'',livello:1,attivo:true};
+  const ck=(id,v,l)=>`<label class="ad-ck"><input type="checkbox" id="${id}"${v?' checked':''}> ${l}</label>`;
+  return `<div class="ad-form"><label>Nome<input id="f_nome" value="${adE(a.nome)}" maxlength="40" autocomplete="off"></label><label>Cognome<input id="f_cognome" value="${adE(a.cognome)}" maxlength="40" autocomplete="off"></label><label>Email scolastica<input id="f_email" type="email" value="${adE(a.email)}"${n?'':' readonly'} autocomplete="off"></label><label>Classe (es. 1A)<input id="f_classe" value="${adE(a.classe)}" maxlength="4" autocomplete="off"></label><label>Livello<select id="f_liv">${[1,2,3,4,5,6].map(i=>`<option${+a.livello===i?' selected':''}>${i}</option>`).join('')}</select></label>${ck('f_att',a.attivo,'Può giocare (attivo)')}${ck('f_te',a.tempo_extra,'Tempo extra')}${ck('f_cl',a.carattere_leggibile,'Carattere leggibile')}${ck('f_mm',a.meno_movimento,'Meno movimento')}<p class="ad-n">Gli adattamenti cambiano solo il modo di giocare: non servono diagnosi.</p><div class="ad-row"><button class="ad-b pri" id="f_save" type="button">${n?'Aggiungi allievo':'Salva'}</button>${n?'':`<button class="ad-b" id="f_tog" type="button">${a.attivo?'Disattiva':'Riattiva'}</button>`}</div><p class="err" id="fmsg" role="alert"></p>${n?'':`<details class="ad-del"><summary>Elimina definitivamente</summary><p>Cancella l’allievo e tutte le sue risposte. Non si può annullare. Per confermare scrivi il cognome (${adE(a.cognome||a.email)}).</p><input id="f_conf" autocomplete="off" aria-label="Conferma"><button class="ad-b dang" id="f_del" type="button" disabled>Elimina definitivamente</button></details>`}</div>`}
+function adFormBind(a){
+  const n=!a,g=id=>$('#'+id);
+  const leggi=()=>({nome:g('f_nome').value,cognome:g('f_cognome').value,email:g('f_email').value,classe:g('f_classe').value,livello:+g('f_liv').value,attivo:g('f_att').checked,tempo_extra:g('f_te').checked,carattere_leggibile:g('f_cl').checked,meno_movimento:g('f_mm').checked});
+  const salva=async al=>{const r=await adApi('admin_salva',{allievo:al});if(r.ok){AD.lista=null;AD.msg=n?'Allievo aggiunto.':'Salvato.';AD.tab='allievi';adRender()}else g('fmsg').textContent=adErr(r)};
+  g('f_save').onclick=()=>salva(leggi());
+  if(!n){
+    g('f_tog').onclick=()=>{g('f_att').checked=!g('f_att').checked;salva(leggi())};
+    const conf=(a.cognome||a.email).trim().toLowerCase();
+    g('f_conf').oninput=e=>{g('f_del').disabled=e.target.value.trim().toLowerCase()!==conf};
+    g('f_del').onclick=async()=>{const r=await adApi('admin_elimina',{email:a.email});if(r.ok){AD.lista=null;AD.msg='Allievo eliminato.';AD.tab='allievi';adRender()}else g('fmsg').textContent=adErr(r)}}}
+function adForm(a){
+  $('#adbody').innerHTML=`<button class="ad-b" id="adback" type="button">← Elenco</button><h3>${a?'Scheda allievo':'Nuovo allievo'}</h3>${adFormHTML(a)}`;
+  $('#adback').onclick=adRender;adFormBind(a)}
+async function adDett(email){
+  const b=$('#adbody');b.innerHTML='<p>Caricamento…</p>';
+  const r=await adApi('admin_dettaglio',{email});
+  if(!r.ok){b.innerHTML=`<p class="err">${adE(adErr(r))}</p><button class="ad-b" id="adback" type="button">← Elenco</button>`;$('#adback').onclick=adRender;return}
+  const a=r.allievo,d=r.diario||{totale:0,settimane:[],argomenti:[],ricorrenti:[],recenti:[]},pct=a.risposte?Math.round(a.giuste/a.risposte*100)+'%':'–';
+  b.innerHTML=`<button class="ad-b" id="adback" type="button">← Elenco</button><h3>${adE(a.nome)} ${adE(a.cognome)}</h3><p class="ad-n">${adE(a.email)} · classe ${adE(a.classe||'–')} · livello ${a.livello}${a.attivo?'':' · disattivato'}</p>
+  <div class="ad-kpi"><div><b>${a.risposte}</b>risposte</div><div><b>${pct}</b>giuste</div><div><b>${a.sessioni}</b>corse</div><div><b>${a.minuti}</b>minuti</div></div>
+  ${d.totale?`<h4>Progressi per settimana</h4>${htmlSett(d)}<h4>Per argomento</h4>${htmlArg(d.argomenti)}<h4>Errori ricorrenti</h4>${d.ricorrenti.length?'<ul>'+d.ricorrenti.map(x=>`<li>${adE(etichetta(x.chiave))} <small>(${x.err} su ${x.tot})</small></li>`).join('')+'</ul>':'<p>Nessuno.</p>'}`:'<p>Nessuna risposta registrata.</p>'}
+  <h4>Ultime corse</h4>${r.sessioni.length?'<ul>'+r.sessioni.map(x=>`<li>${adData(x.inizio)} · ${Math.max(1,Math.round(x.durata_s/60))} min · ${x.punti} note · cancelli ${x.cancelli_giusti}/3</li>`).join('')+'</ul>':'<p>Nessuna.</p>'}
+  <h4>Scheda e adattamenti</h4>${adFormHTML(a)}`;
+  $('#adback').onclick=adRender;adFormBind(a)}
+function adImporta(){
+  $('#adbody').innerHTML=`<button class="ad-b" id="adback" type="button">← Elenco</button><h3>Importa elenco</h3><p>Una riga per allievo: <b>nome; cognome; email; classe</b>. Puoi incollare righe copiate da un foglio. Esempio:<br><code>Anna; Rossi; anna.rossi@icbusciolano.edu.it; 1A</code></p><textarea id="imp" rows="9" aria-label="Elenco allievi"></textarea><div class="ad-row"><button class="ad-b pri" id="impgo" type="button">Importa</button></div><p class="err" id="fmsg" role="alert"></p>`;
+  $('#adback').onclick=adRender;
+  $('#impgo').onclick=async()=>{
+    const righe=$('#imp').value.split(/\n/).map(l=>l.split(/[;\t,]/).map(x=>x.trim())).filter(c=>c.length>=3&&c[0]).map(c=>({nome:c[0],cognome:c[1],email:c[2],classe:c[3]||''}));
+    if(!righe.length){$('#fmsg').textContent='Non trovo righe valide.';return}
+    const r=await adApi('admin_importa',{righe});
+    if(r.ok){AD.lista=null;AD.msg=`Aggiunti ${r.aggiunti}. Già presenti ${r.gia_presenti}. Non validi ${r.non_validi}.`;AD.tab='allievi';adRender()}else $('#fmsg').textContent=adErr(r)}}
+async function adClasse(){
+  if(!await adCarica())return;
+  const b=$('#adbody'),cls=[...new Set(AD.lista.map(a=>a.classe).filter(Boolean))].sort();
+  b.innerHTML=`<div class="ad-bar"><select id="adc2" aria-label="Classe"><option value="">Tutte</option><option value="1">Tutte le prime</option><option value="2">Tutte le seconde</option><option value="3">Tutte le terze</option>${cls.map(c=>`<option>${adE(c)}</option>`).join('')}</select><button class="ad-b pri" id="adgo" type="button">Mostra</button></div><div id="adres"><p>Scegli una classe e premi Mostra.</p></div>`;
+  $('#adgo').onclick=async()=>{
+    const o=$('#adres');o.innerHTML='<p>Caricamento…</p>';
+    const r=await adApi('admin_classe',{classe:$('#adc2').value});
+    if(!r.ok){o.innerHTML=`<p class="err">${adE(adErr(r))}</p>`;return}
+    o.innerHTML=`<div class="ad-kpi"><div><b>${r.allievi}</b>allievi</div><div><b>${r.attivi_7g}</b>hanno giocato negli ultimi 7 giorni</div></div><h4>Per argomento</h4>${r.argomenti.length?htmlArg(r.argomenti):'<p>Ancora nessun dato.</p>'}<h4>Domande più sbagliate</h4>${r.sbagliate.length?'<ul>'+r.sbagliate.map(k=>`<li>${adE(etichetta(k.chiave))} <small>(sbagliata ${Math.round(k.err/k.tot*100)}% · ${k.tot} risposte)</small></li>`).join('')+'</ul>':'<p>Servono almeno 3 risposte per domanda.</p>'}<h4>Non giocano da 7 giorni</h4>${r.fermi.length?'<ul>'+r.fermi.map(f=>`<li>${adE(f.cognome)} ${adE(f.nome)} <small>(${adE(f.classe)}, ultima ${adData(f.ultima)})</small></li>`).join('')+'</ul>':'<p>Nessuno.</p>'}`}}
+function adAnno(){
+  $('#adbody').innerHTML=`<h3>Nuovo anno scolastico</h3><p>Le prime passano in seconda e le seconde in terza (il livello sale di 2, massimo 6). Le terze vengono <b>eliminate</b> con tutte le loro risposte. Prima di cambiare, il sistema salva una copia del foglio nella cartella privata. I nuovi allievi di prima si aggiungono dopo, con “Importa elenco”.</p><button class="ad-b" id="anprev" type="button">Mostra anteprima</button><div id="anout"></div>`;
+  $('#anprev').onclick=async()=>{
+    const o=$('#anout');o.innerHTML='<p>Calcolo…</p>';
+    const r=await adApi('admin_passaggio',{conferma:false});
+    if(!r.ok){o.innerHTML=`<p class="err">${adE(adErr(r))}</p>`;return}
+    const p=r.anteprima;
+    o.innerHTML=`<div class="ad-kpi"><div><b>${p.prime}</b>prime → seconde</div><div><b>${p.seconde}</b>seconde → terze</div><div><b>${p.terze}</b>terze eliminate</div></div>${r.eliminati.length?'<details><summary>Chi verrà eliminato</summary><ul>'+r.eliminati.map(x=>`<li>${adE(x)}</li>`).join('')+'</ul></details>':''}${p.altri?`<p class="ad-n">${p.altri} allievi senza classe 1, 2 o 3 non vengono toccati.</p>`:''}<p>Per eseguire scrivi <b>PASSAGGIO</b>:</p><input id="anconf" autocomplete="off" aria-label="Conferma"><div class="ad-row"><button class="ad-b dang" id="ango" type="button" disabled>Esegui il passaggio</button></div><p class="err" id="fmsg" role="alert"></p>`;
+    $('#anconf').oninput=e=>{$('#ango').disabled=e.target.value.trim()!=='PASSAGGIO'};
+    $('#ango').onclick=async()=>{
+      $('#ango').disabled=true;const x=await adApi('admin_passaggio',{conferma:true});
+      if(x.ok){AD.lista=null;AD.msg=`Fatto: ${x.fatto.prime} prime e ${x.fatto.seconde} seconde promosse, ${x.fatto.terze} terze eliminate. La copia del foglio è nella cartella privata: eliminala quando sei sicuro.`;AD.tab='allievi';adRender()}else $('#fmsg').textContent=adErr(x)}}}
 function hudUpdate(){$('#coins').textContent='♪ '+S.coins;$('#prog').style.width=clamp(dist/FIN*100,0,100)+'%'}
-function ctlShow(){const run=state==='play'&&mode==='run';$('#bl').hidden=$('#br').hidden=!run;$('#pause').hidden=!(run&&!(curGate&&curGate.phase===1))}
+function ctlShow(){const run=state==='play'&&mode==='run';$('#bl').hidden=$('#br').hidden=!run;$('#pause').hidden=!(run&&!(curGate&&curGate.phase===1));$('#infob').hidden=!run}
 
 /* ---------- comandi ---------- */
 function setLane(l){if(state!=='play'||paused||mode!=='run')return;const n=clamp(l,0,2);if(n!==laneTarget){laneTarget=n;sfx.swoosh()}}
