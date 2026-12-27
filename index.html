@@ -1,4 +1,4 @@
-<title>Sergente Moneypenny Stazione v10</title>
+<title>Sergente Moneypenny Stazione v11</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Prototipo di gioco musicale per ragazzi delle medie: una corsa in pseudo-3D su tre corsie in una stazione ferroviaria, in stile endless runner. Si raccolgono note, si sceglie la corsia della risposta giusta ai cancelli con domande di teoria e si battono i colpi a tempo su un ritmo. Simile a Subway Surfers, con grafica a colori piatti disegnata in canvas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800&display=swap">
@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
 
 <div class="app">
 <header class="top">
-  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 10 · 25 dicembre 2026, ore 09:03</small></div>
+  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 11 · 27 dicembre 2026, ore 10:26</small></div>
   <button class="btn" id="bset" type="button" aria-expanded="false">Impostazioni</button>
 </header>
 <div class="settings" id="settings" hidden>
@@ -652,7 +652,7 @@ let MEMS=[];
 function newMems(){
   let last='';try{last=localStorage.getItem('sm_lk')||''}catch(e){}
   let k=last==='w'?'n':'w';const n=Math.random()<.5?1:2,ats=[20+rnd(16),205+rnd(20)];MEMS=[];
-  for(let i=0;i<n;i++){MEMS.push({kind:k,val:k==='w'?takeWord():String(10+rnd(990)),at:ats[i],shown:false});k=k==='w'?'n':'w'}
+  for(let i=0;i<n;i++){MEMS.push({kind:k,val:k==='w'?takeWord():String(10+rnd(90)),at:ats[i],shown:false});k=k==='w'?'n':'w'}
   try{localStorage.setItem('sm_lk',MEMS[MEMS.length-1].kind)}catch(e){}
   FIN=n>1?1010:930;
 }
@@ -663,8 +663,8 @@ function numWrong(v){
     if(m===0){const a=v.split('');const i=rnd(L);a[i]=String((+a[i]+1+rnd(8))%10);x=a.join('')}
     else if(m===1){const a=v.split('');const i=rnd(L-1);[a[i],a[i+1]]=[a[i+1],a[i]];x=a.join('')}
     else x=String(+v+(Math.random()<.5?-1:1)*(1+rnd(9)));
-    if(x!==v&&!x.startsWith('0')&&+x>=10&&+x<=999)out.add(x)}
-  while(out.size<2)out.add(String(10+rnd(990)));
+    if(x!==v&&!x.startsWith('0')&&+x>=10&&+x<=99)out.add(x)}
+  while(out.size<2)out.add(String(10+rnd(90)));
   return [...out]}
 function memQ(m){
   const w=m.kind==='w',val=m.val,wr=w?shuffle(WORDS80.filter(x=>x!==val)).slice(0,2):numWrong(val);
