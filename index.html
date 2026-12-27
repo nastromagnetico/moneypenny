@@ -1,4 +1,4 @@
-<title>Sergente Moneypenny Stazione v11</title>
+<title>Sergente Moneypenny Stazione v12</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Prototipo di gioco musicale per ragazzi delle medie: una corsa in pseudo-3D su tre corsie in una stazione ferroviaria, in stile endless runner. Si raccolgono note, si sceglie la corsia della risposta giusta ai cancelli con domande di teoria e si battono i colpi a tempo su un ritmo. Simile a Subway Surfers, con grafica a colori piatti disegnata in canvas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800&display=swap">
@@ -111,11 +111,20 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
 .pad.bad{background:#d6453a;border-color:#ff8a7a;color:#fff}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin:0 0 10px}.legend b{color:var(--brass);font-size:20px}
 
+.hello{font:700 20px var(--fd);margin:0 0 8px}.hello b{color:var(--brass)}
+.gbtn{min-height:48px;display:flex;justify-content:flex-start;margin:8px 0}.err{color:var(--coral)}
+.card.diary{max-width:460px;max-height:100%;overflow:auto}.diary h3{font:800 16px var(--fd);margin:14px 0 6px;color:var(--brass)}
+.diary ul{margin:0;padding-left:20px}.diary li{margin-bottom:4px}.diary small{color:var(--muted)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:130px;padding:18px 0 22px;border-bottom:2px solid var(--line)}
+.bar{flex:1;min-width:0;height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center}.bar i{display:block;width:100%;max-width:34px;border-radius:6px 6px 0 0}
+.bar .v{position:absolute;top:-16px;font:800 12px var(--fb);left:0;right:0;text-align:center}.bar .l{position:absolute;bottom:-20px;font:700 11px var(--fb);color:var(--muted);left:0;right:0;text-align:center}
+.hb{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;margin:4px 0;font-size:14px}.hb b{display:block;height:12px;border-radius:6px}.hb em{font-style:normal;font-weight:800;text-align:right}
+
 </style>
 
 <div class="app">
 <header class="top">
-  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 11 · 27 dicembre 2026, ore 10:26</small></div>
+  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 12 · 27 dicembre 2026, ore 10:47</small></div>
   <button class="btn" id="bset" type="button" aria-expanded="false">Impostazioni</button>
 </header>
 <div class="settings" id="settings" hidden>
@@ -173,6 +182,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
 
 </div>
 
+<script src="config.js" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -538,20 +548,22 @@ function glyph(k){
 }
 const LANECOL=['#ff7b69','#e6ab3c','#5db8e8'],LANENAME=['triangolo','cerchio','quadrato'];
 function symSVG(i,sz){const c=LANECOL[i];const p=[`<path d="M12 3L22 21H2z" fill="${c}"/>`,`<circle cx="12" cy="12" r="10" fill="${c}"/>`,`<rect x="3" y="3" width="18" height="18" rx="3" fill="${c}"/>`][i];return `<svg class="sym" viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${p}</svg>`}
+const tag=(q,key,topic)=>(q.key=key,q.topic=topic,q);
 function mk(text,correct,wrong,html,fact){const o=shuffle([{t:correct,ok:1},...wrong.map(t=>({t,ok:0}))]);return{text,fact,opts:o.map(x=>({html:html?html(x.t):`<span>${esc(x.t)}</span>`,ok:x.ok,say:html?FIG[x.t]:x.t}))}}
-const qFamily=()=>{
+const qFamily=(fw)=>{const r0=fw?STR.find(x=>x[0]===fw):null;
   const FAM=['Corde','Fiati','Percussioni','Elettronici'];
-  if(Math.random()<.4){const sg=STR.filter(x=>x[2]==='s'),r=pick(sg),f=r[3],wr=shuffle(sg.filter(x=>x[3]!==f)).slice(0,2);
-    return mk(`Quale di questi è uno strumento ${FAMADJ[f]}?`,IT.cap(r[0]),wr.map(x=>IT.cap(x[0])),null,`${IT.cap(IT.d(r[0],r[1],'s'))} è uno strumento ${FAMADJ[f]}.`)}
-  const r=pick(STR),[w,g,n,f]=r,D=IT.d(w,g,n),p=n==='p';
+  if(r0?(r0[2]==='s'&&Math.random()<.4):Math.random()<.4){const sg=STR.filter(x=>x[2]==='s'),r=r0||pick(sg),f=r[3],wr=shuffle(sg.filter(x=>x[3]!==f)).slice(0,2);
+    return tag(mk(`Quale di questi è uno strumento ${FAMADJ[f]}?`,IT.cap(r[0]),wr.map(x=>IT.cap(x[0])),null,`${IT.cap(IT.d(r[0],r[1],'s'))} è uno strumento ${FAMADJ[f]}.`),'famiglia:'+r[0],'Strumenti')}
+  const r=r0||pick(STR),[w,g,n,f]=r,D=IT.d(w,g,n),p=n==='p';
   const T=[`A quale famiglia di strumenti ${p?'appartengono':'appartiene'} ${D}?`,`${IT.cap(D)} ${p?'fanno':'fa'} parte di quale famiglia di strumenti?`,`Di quale famiglia ${p?'fanno':'fa'} parte ${D}?`,`In quale famiglia si ${p?'collocano':'colloca'} ${D}?`];
-  return mk(pick(T),f,shuffle(FAM.filter(x=>x!==f)).slice(0,2),null,`${IT.cap(D)} ${p?'sono strumenti':'è uno strumento'} ${FAMADJ[f]}.`)};
-const qEng=()=>{const r=pick(ENG),[w,g,n]=r,c=pick([3,4]),ans=r[c],v=c===3?'britannico':'americano',p=n==='p',D=IT.d(w,g,n),
+  return tag(mk(pick(T),f,shuffle(FAM.filter(x=>x!==f)).slice(0,2),null,`${IT.cap(D)} ${p?'sono strumenti':'è uno strumento'} ${FAMADJ[f]}.`),'famiglia:'+r[0],'Strumenti')};
+const qEng=(fe)=>{const r=fe?ENG.find(x=>x[0]===fe.w):pick(ENG),[w,g,n]=r,c=fe?fe.c:pick([3,4]),ans=r[c],v=c===3?'britannico':'americano',p=n==='p',D=IT.d(w,g,n),
   wr=shuffle([...new Set(ENG.map(x=>x[c]).filter(x=>x!==ans))]).slice(0,2),ch=p?'chiamano':'chiama';
   const T=[`Come si ${ch} ${D} in inglese ${v}?`,`In inglese ${v}, come si ${ch} ${D}?`,`Qual è il nome inglese (${v}) ${IT.p('di',w,g,n)}?`];
-  return mk(pick(T),ans,wr,null,`${IT.cap(D)} in inglese ${v} si ${ch} «${ans}».`)};
-const qHist=()=>{const r=pick(HIS),eps=[...new Set(HIS.map(x=>x[0]))].filter(x=>x!==r[0]);return mk(r[1],r[0],shuffle(eps).slice(0,2),null,r[2])};
-const qGlyph=()=>{const q=pick([['Quale figura dura quanto due crome?','q',['h','e'],'La semiminima dura quanto due crome.'],['Quale figura dura più a lungo?','w',['h','q'],'La semibreve è la più lunga: vale quattro semiminime.'],['Quale di queste è una pausa?','qr',['q','h'],'È la pausa di semiminima: un battito di silenzio.'],['Quale figura è la minima?','h',['w','q'],'La minima ha la testa vuota e il gambo: vale due semiminime.'],['Quale figura dura un solo battito?','q',['h','w'],'La semiminima dura un battito.']]);return mk(q[0],q[1],q[2],k=>glyph(k),q[3])};
+  return tag(mk(pick(T),ans,wr,null,`${IT.cap(D)} in inglese ${v} si ${ch} «${ans}».`),'inglese:'+w+':'+c,'Inglese')};
+const qHist=(fi)=>{const hi=fi!=null?fi:rnd(HIS.length),r=HIS[hi],eps=[...new Set(HIS.map(x=>x[0]))].filter(x=>x!==r[0]);return tag(mk(r[1],r[0],shuffle(eps).slice(0,2),null,r[2]),'storia:'+hi,'Storia')};
+const GL=[['Quale figura dura quanto due crome?','q',['h','e'],'La semiminima dura quanto due crome.'],['Quale figura dura più a lungo?','w',['h','q'],'La semibreve è la più lunga: vale quattro semiminime.'],['Quale di queste è una pausa?','qr',['q','h'],'È la pausa di semiminima: un battito di silenzio.'],['Quale figura è la minima?','h',['w','q'],'La minima ha la testa vuota e il gambo: vale due semiminime.'],['Quale figura dura un solo battito?','q',['h','w'],'La semiminima dura un battito.']];
+const qGlyph=(fi)=>{const gi=fi!=null?fi:rnd(GL.length),q=GL[gi];return tag(mk(q[0],q[1],q[2],k=>glyph(k),q[3]),'figure:'+gi,'Figure')};
 
 /* ---------- stato ---------- */
 const set={speed:1,extra:false,sound:true,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches};
@@ -589,6 +601,20 @@ function tone(f1,f2,d,type,v,w){if(!audio())return;const t=AC.currentTime+(w||0)
 const sfx={err(){tone(230,120,.2,'square',.1)},boost(){tone(240,1500,.55,'sawtooth',.1);tone(480,1800,.5,'triangle',.08,.08)},board(n){const f=[523.25,587.33,659.25,698.46,783.99,880,987.77][n%7];tone(f,f,.3,'triangle',.07)},yes(){tone(520,780,.12,'sine',.18);tone(700,1100,.18,'sine',.18,.11)},no(){tone(420,90,.45,'sawtooth',.09)},coin(){tone(900,1400,.09,'sine',.12)},bump(){tone(160,60,.2,'square',.1)},swoosh(){tone(500,300,.07,'sine',.05)},tick(w){tone(1500,1500,.04,'square',.05,w)},drum(w){tone(190,55,.2,'sine',.6,w)}};
 
 /* ---------- livello ---------- */
+/* Una domanda su due viene dal ripasso dell'allievo (quelle che sbaglia di più), se ce ne sono. */
+function ripQ(def,usati){
+  const R=(PROFILO&&PROFILO.ripasso)||[];let q=null;
+  if(R.length&&Math.random()<.5){
+    const [t,a,b]=String(pick(R)).split(':');
+    try{
+      if(t==='famiglia'&&STR.some(x=>x[0]===a))q=qFamily(a);
+      else if(t==='inglese'&&ENG.some(x=>x[0]===a))q=qEng({w:a,c:+b});
+      else if(t==='storia'&&HIS[+a])q=qHist(+a);
+      else if(t==='figure'&&GL[+a])q=qGlyph(+a);
+    }catch(e){q=null}
+  }
+  if(!q||usati.has(q.key))q=def();
+  usati.add(q.key);return q}
 function build(){
   items=[];gates=[];
   const coin=(l,z,v=1)=>items.push({t:'coin',lane:l,z,taken:false,v});
@@ -602,7 +628,7 @@ function build(){
   boost(1,520);rows(535,[1,2,1,0,1,2,1]);
   line(1,612,5);ob(0,640);line(2,640,6);line(1,660,6);
   line(1,712,6);line(0,730,5);line(2,746,5);line(1,772,5);line(1,806,6);line(1,905,6);
-  newMems();const Q=[qFamily(),qGlyph(),pick([qEng,qHist])(),...MEMS.map(memQ)];
+  newMems();const usati=new Set();const Q=[ripQ(qFamily,usati),ripQ(qGlyph,usati),ripQ(()=>pick([qEng,qHist])(),usati),...MEMS.map(memQ)];
   GATEZ.slice(0,Q.length).forEach((z,i)=>{const g={t:'gate',z,q:Q[i],done:false,chosen:-1,phase:0};gates.push(g);items.push(g)});
   items.sort((a,b)=>b.z-a.z);
 }
@@ -668,7 +694,7 @@ function numWrong(v){
   return [...out]}
 function memQ(m){
   const w=m.kind==='w',val=m.val,wr=w?shuffle(WORDS80.filter(x=>x!==val)).slice(0,2):numWrong(val);
-  const q=mk(w?'Qual era la parola da ricordare?':'Qual era il numero da ricordare?',val,wr,null,`Era «${val}».`);q.mem=true;return q}
+  const q=mk(w?'Qual era la parola da ricordare?':'Qual era il numero da ricordare?',val,wr,null,`Era «${val}».`);q.mem=true;return tag(q,'memoria:'+(w?'parola':'numero'),'Memoria')}
 let memTok=0;
 function showMem(m){
   if(m.shown)return;m.shown=true;const el=$('#mem'),tok=++memTok;
@@ -682,7 +708,7 @@ function hideMem(){memTok++;$('#mem').hidden=true}
 function newRun(){
   hideMem();frameAll();
   Avatar.warm('b','run','happy',16);build();dist=0;sf=1;bump=0;lanePos=laneTarget=1;mode='run';rh=null;particles=[];halos=[];faceT=0;
-  S={coins:0,gates:gates.map(()=>null),rOk:0,rTot:0,rDone:false};curGate=null;boostT=0;bf=1;lastBn=0;flashN=-1;$('#boost').hidden=true;$('#fact').hidden=true;$('#qbox').classList.remove('read');
+  S={t0:Date.now(),log:[],coins:0,gates:gates.map(()=>null),rOk:0,rTot:0,rDone:false};curGate=null;boostT=0;bf=1;lastBn=0;flashN=-1;$('#boost').hidden=true;$('#fact').hidden=true;$('#qbox').classList.remove('read');
   hudUpdate();$('#screen').hidden=true;$('#qbox').hidden=true;$('#pad').hidden=true;$('#big').textContent='';
   state='play';paused=false;$('#pause').textContent='Pausa';ctlShow();
   say('Tre corsie, tre simboli. Raccogli le note e scegli la risposta giusta.');announce('Si parte');audio();
@@ -691,19 +717,109 @@ function drawPrev(){const c=$('#avprev');if(!c)return;Avatar.setScale(.6);const 
 function startScreen(){
   state='start';$('#qbox').hidden=true;$('#pad').hidden=true;ctlShow();
   const s=$('#screen');s.hidden=false;
-  s.innerHTML=`<div class="card"><h1>Stazione Solfeggio</h1><p>Corri sui binari, raccogli le note e scegli la corsia della risposta giusta. A metà strada c’è un tratto da battere a tempo. Il fulmine dorato ti dà una spinta di velocità per qualche secondo: attento ai carrelli!</p><p class="legend"><span><b>♪</b> croma = 1 punto</span><span><b>♩</b> semiminima = 2 punti</span></p><p class="how">Comandi: scorri il dito a destra e a sinistra, tocca le frecce, oppure usa le frecce della tastiera. Anche toccando una risposta in alto l’avatar cambia corsia.</p><div class="pvrow"><canvas id="avprev" width="192" height="224" aria-label="Il tuo avatar"></canvas><button class="btn" id="chg" type="button">Cambia avatar</button></div><div class="row"><button class="btn primary" id="go" type="button">Corri</button></div></div>`;
+  s.innerHTML=`<div class="card"><h1>Stazione Solfeggio</h1>${PROFILO?`<p class="hello">Ciao${PROFILO.profilo.nome?', <b>'+esc(PROFILO.profilo.nome)+'</b>':''}!</p>`:(ONLINE?'':'<p class="how">Modalità prova: le risposte non vengono registrate.</p>')}<p>Corri sui binari, raccogli le note e scegli la corsia della risposta giusta. A metà strada c’è un tratto da battere a tempo. Il fulmine dorato ti dà una spinta di velocità per qualche secondo: attento ai carrelli!</p><p class="legend"><span><b>♪</b> croma = 1 punto</span><span><b>♩</b> semiminima = 2 punti</span></p><p class="how">Comandi: scorri il dito a destra e a sinistra, tocca le frecce, oppure usa le frecce della tastiera. Anche toccando una risposta in alto l’avatar cambia corsia.</p><div class="pvrow"><canvas id="avprev" width="192" height="224" aria-label="Il tuo avatar"></canvas><button class="btn" id="chg" type="button">Cambia avatar</button></div><div class="row"><button class="btn primary" id="go" type="button">Corri</button></div>${PROFILO?'<div class="row"><button class="btn" id="diary" type="button">Il mio diario</button><button class="btn" id="logout" type="button">Cambia account</button></div>':''}</div>`;
   drawPrev();$('#chg').onclick=()=>Avatar.open(startScreen);
   $('#go').onclick=newRun;$('#go').focus({preventScroll:true});
+  if(PROFILO){$('#diary').onclick=()=>diaryScreen(startScreen);$('#logout').onclick=logout}
 }
 function endRun(){
   state='end';$('#qbox').hidden=true;$('#pad').hidden=true;ctlShow();faceT=99;faceExp='cheer';sfx.yes();
-  const g=S.gates.slice(0,3).filter(x=>x).length;hideMem();refillWords();
+  const g=S.gates.slice(0,3).filter(x=>x).length;hideMem();refillWords();salvaCorsa(g);
   const s=$('#screen');s.hidden=false;
-  s.innerHTML=`<div class="card"><h2>Fine della corsa</h2><p>Cancelli giusti: <b>${g} su 3</b><br>Colpi a tempo: <b>${S.rOk} su ${S.rTot}</b><br>${MEMS.map((m,i)=>`Memoria: <b>${S.gates[3+i]?'giusta':'sbagliata'}</b> (era «${esc(m.val)}»)<br>`).join('')}Note raccolte: <b>${S.coins}</b></p><div class="row"><button class="btn primary" id="again" type="button">Corri ancora</button><button class="btn" id="chg2" type="button">Cambia avatar</button></div></div>`;
+  s.innerHTML=`<div class="card"><h2>Fine della corsa</h2><p>Cancelli giusti: <b>${g} su 3</b><br>Colpi a tempo: <b>${S.rOk} su ${S.rTot}</b><br>${MEMS.map((m,i)=>`Memoria: <b>${S.gates[3+i]?'giusta':'sbagliata'}</b> (era «${esc(m.val)}»)<br>`).join('')}Note raccolte: <b>${S.coins}</b></p><div class="row"><button class="btn primary" id="again" type="button">Corri ancora</button><button class="btn" id="chg2" type="button">Cambia avatar</button>${PROFILO?'<button class="btn" id="diary2" type="button">Il mio diario</button>':''}</div></div>`;
+  if(PROFILO)$('#diary2').onclick=()=>diaryScreen(endRun);
   $('#chg2').onclick=()=>Avatar.open(()=>{state='start';startScreen()});$('#again').onclick=newRun;$('#again').focus({preventScroll:true});
   say(g===3&&S.rOk>=Math.ceil(S.rTot*.7)?'Rapporto: percorso perfetto. Disciplina e cuore.':'Rapporto: bella corsa. Un altro giro e migliori.');
   announce(`Fine. ${g} cancelli giusti su 3.`);
 }
+
+/* ---------- account, registro e diario ---------- */
+const CFG=window.SM_CONFIG||{};
+const ONLINE=!!(CFG.API_URL&&CFG.CLIENT_ID);
+let PROFILO=null,SESS=null,DIARIO=null;
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+async function api(azione,extra){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+  try{const r=await fetch(CFG.API_URL,{method:'POST',body:JSON.stringify({azione,sessione:SESS,...extra}),signal:ctl.signal});return await r.json()}finally{clearTimeout(t)}}
+function applyProfilo(r){
+  PROFILO=r;DIARIO=r.diario||null;const a=(r.profilo&&r.profilo.adattamenti)||{};
+  if(a.tempo_extra){set.extra=true;$('#extra').checked=true}
+  if(a.carattere_leggibile){$('#read').checked=true;document.documentElement.classList.add('readable')}
+  if(a.meno_movimento){set.reduce=true;$('#reduce').checked=true}}
+function logout(){SESS=null;PROFILO=null;DIARIO=null;LS('sm_sess',null);LS('sm_prof',null);try{google.accounts.id.disableAutoSelect()}catch(e){}loginScreen()}
+function loadGIS(cb){
+  if(window.google&&google.accounts&&google.accounts.id)return cb(true);
+  const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>cb(true);sc.onerror=()=>cb(false);document.head.append(sc)}
+function loginScreen(msg){
+  state='start';$('#qbox').hidden=true;$('#pad').hidden=true;ctlShow();
+  const s=$('#screen');s.hidden=false;
+  s.innerHTML=`<div class="card"><h1>Stazione Solfeggio</h1><p>Per giocare entra con il tuo account della scuola.</p><div id="gbtn" class="gbtn" aria-live="polite">Caricamento…</div><p class="how err" id="lmsg" role="alert">${esc(msg||'')}</p></div>`;
+  loadGIS(ok=>{
+    const b=$('#gbtn');if(!b)return;
+    if(!ok){b.innerHTML='<button class="btn" id="retry" type="button">Riprova</button>';$('#lmsg').textContent='Non riesco a collegarmi a Google. Controlla la connessione.';$('#retry').onclick=()=>loginScreen();return}
+    b.textContent='';
+    google.accounts.id.initialize({client_id:CFG.CLIENT_ID,callback:onCred,auto_select:true,cancel_on_tap_outside:false});
+    google.accounts.id.renderButton(b,{theme:'filled_blue',size:'large',text:'signin_with',shape:'pill',locale:'it'});
+  })}
+async function onCred(resp){
+  const m=$('#lmsg');if(m)m.textContent='Controllo l’account…';
+  try{
+    const r=await api('accesso',{token:resp.credential});
+    if(r&&r.ok){SESS=r.sessione;LS('sm_sess',SESS);LS('sm_prof',r);applyProfilo(r);flushCoda();startScreen()}
+    else if(r&&r.errore==='non_autorizzato'){try{google.accounts.id.disableAutoSelect()}catch(e){}loginScreen('Questo account non è abilitato. Chiedi al tuo insegnante di aggiungerlo.')}
+    else loginScreen('Qualcosa non ha funzionato. Riprova tra poco.')
+  }catch(e){loginScreen('Nessuna connessione. Riprova quando sei in rete.')}}
+async function aggiornaProfilo(){
+  if(!ONLINE||!SESS)return;
+  try{const r=await api('profilo');
+    if(r&&r.ok){r.sessione=SESS;LS('sm_prof',r);PROFILO=r;DIARIO=r.diario||null}
+    else if(r&&r.errore==='non_autorizzato')logout()
+  }catch(e){}}
+function uuid(){try{return crypto.randomUUID()}catch(e){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}}
+function salvaCorsa(g){
+  if(!ONLINE||!PROFILO||S.saved)return;S.saved=true;
+  const coda=LS('sm_coda')||[];
+  coda.push({sessione:{id:uuid(),inizio:new Date(S.t0).toISOString(),durata_s:Math.round((Date.now()-S.t0)/1000),mondo:'Stazione Solfeggio',punti:S.coins,cancelli_giusti:g,ritmo_ok:S.rOk,ritmo_tot:S.rTot,versione:'12'},risposte:S.log.slice()});
+  LS('sm_coda',coda);flushCoda()}
+let sending=false;
+async function flushCoda(){
+  if(sending||!ONLINE||!SESS)return;sending=true;
+  try{
+    let coda=LS('sm_coda')||[];
+    while(coda.length){
+      const r=await api('salva',{dati:coda[0]});
+      if(r&&r.ok){coda.shift();LS('sm_coda',coda)}
+      else if(r&&r.errore==='non_autorizzato'){logout();break}
+      else break}
+    if(!coda.length)await aggiornaProfilo();
+  }catch(e){}finally{sending=false}}
+addEventListener('online',flushCoda);
+function etichetta(k){
+  const [t,a,b]=String(k).split(':');
+  if(t==='famiglia')return 'Famiglia di strumenti: '+a;
+  if(t==='inglese')return 'Inglese '+(b==='3'?'britannico':'americano')+': '+a;
+  if(t==='storia')return HIS[+a]?HIS[+a][1]:'Storia della musica';
+  if(t==='figure')return GL[+a]?GL[+a][0]:'Figure musicali';
+  if(t==='memoria')return 'Memoria ('+a+')';
+  if(t==='ritmo')return 'Ritmo a tempo';
+  return k}
+const colPct=p=>p>=80?'#5fd6a0':p>=50?'#e6ab3c':'#ff7b69';
+function diaryScreen(back){
+  const d=DIARIO,s=$('#screen');s.hidden=false;state='start';
+  let h='<div class="card diary"><h2>Il mio diario</h2>';
+  if(!d||!d.totale)h+='<p>Gioca qualche corsa: qui vedrai i tuoi progressi e le domande da ripassare.</p>';
+  else{
+    h+='<h3>Progressi, settimana per settimana</h3><div class="bars" role="img" aria-label="Percentuale di risposte giuste per settimana">'+d.settimane.map(w=>{const p=Math.round(w.ok/w.tot*100),dt=String(w.sett).slice(8,10)+'/'+String(w.sett).slice(5,7);return `<div class="bar"><span class="v">${p}%</span><i style="height:${Math.max(4,p)}%;background:${colPct(p)}"></i><span class="l">${dt}</span></div>`}).join('')+'</div>';
+    h+='<h3>Per argomento</h3>'+d.argomenti.map(a=>{const p=Math.round(a.ok/a.tot*100);return `<div class="hb"><span>${esc(a.argomento||'Altro')}</span><b style="width:${Math.max(4,p)}%;background:${colPct(p)}"></b><em>${p}%</em></div>`}).join('');
+    h+='<h3>Da ripassare (errori che tornano)</h3>'+(d.ricorrenti.length?'<ul>'+d.ricorrenti.slice(0,8).map(r=>`<li>${esc(etichetta(r.chiave))} <small>(sbagliata ${r.err} volte su ${r.tot})</small></li>`).join('')+'</ul>':'<p>Nessun errore ricorrente. Bravo!</p>');
+    h+='<h3>Ultimi errori</h3>'+(d.recenti.length?'<ul>'+d.recenti.slice(0,6).map(r=>`<li>${esc(etichetta(r.chiave))}</li>`).join('')+'</ul>':'<p>Nessuno di recente.</p>')}
+  h+='<div class="row"><button class="btn primary" id="dback" type="button">Indietro</button></div></div>';
+  s.innerHTML=h;$('#dback').onclick=()=>{back===endRun?endRun():startScreen()};$('#dback').focus({preventScroll:true})}
+function boot(){
+  if(!ONLINE){startScreen();return}
+  SESS=LS('sm_sess');const c=LS('sm_prof');
+  if(SESS&&c){applyProfilo(c);startScreen();aggiornaProfilo().then(()=>{if(state==='start'&&PROFILO&&!$('#screen').hidden&&$('#go'))startScreen()});flushCoda()}
+  else loginScreen()}
 function hudUpdate(){$('#coins').textContent='♪ '+S.coins;$('#prog').style.width=clamp(dist/FIN*100,0,100)+'%'}
 function ctlShow(){const run=state==='play'&&mode==='run';$('#bl').hidden=$('#br').hidden=!run;$('#pause').hidden=!(run&&!(curGate&&curGate.phase===1))}
 
@@ -742,7 +858,7 @@ let readEnd=0,readLen=20,curGate=null,hideTok=0;
 function hideLater(ms){const t=hideTok;setTimeout(()=>{if(t===hideTok&&state==='play'&&mode==='run'&&!(curGate&&curGate.phase===1))$('#qbox').hidden=true},ms)}
 function endBoost(){boostT=0;$('#boost').hidden=true}
 function showGate(g){
-  curGate=g;hideTok++;hideMem();endBoost();const q=$('#qbox');q.hidden=false;q.classList.add('read');$('#fact').hidden=true;$('#qtext').textContent=g.q.text;
+  g.t0=Date.now();curGate=g;hideTok++;hideMem();endBoost();const q=$('#qbox');q.hidden=false;q.classList.add('read');$('#fact').hidden=true;$('#qtext').textContent=g.q.text;
   const c=$('#chips');c.innerHTML='';
   g.q.opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.i=i;b.innerHTML=symSVG(i,22)+o.html;b.setAttribute('aria-label',`Corsia ${i+1}, ${LANENAME[i]}`);b.onpointerdown=e=>{e.preventDefault();setLane(i)};c.append(b)});
   readLen=set.extra?30:20;readEnd=tAnim+readLen;ctlShow();
@@ -752,6 +868,7 @@ function startGateRun(g){if(g.phase!==1)return;g.phase=2;$('#qbox').classList.re
 $('#via').onpointerdown=e=>{e.preventDefault();if(curGate)startGateRun(curGate)};
 function resolveGate(g,gi){
   g.done=true;g.phase=3;const lane=clamp(Math.round(lanePos),0,2);g.chosen=lane;const ok=!!g.q.opts[lane].ok;S.gates[gi]=ok;
+  if(g.q.key)S.log.push({quando:new Date().toISOString(),chiave:g.q.key,tipo:'cancello',argomento:g.q.topic||'',esito:ok,ms:Date.now()-(g.t0||Date.now())});
   [...$('#chips').children].forEach((b,i)=>{b.classList.remove('sel');if(g.q.opts[i].ok)b.classList.add('ok');else if(i===lane)b.classList.add('no')});
   faceT=1.6;faceExp=ok?'cheer':'silly';
   if(ok){sfx.yes();burst(cx+(lane-1)*LW,py-LW*.9,set.reduce?8:26,['#e6ab3c','#5fd6a0','#fff'])}else{sfx.no();bump=.5}
@@ -799,7 +916,7 @@ function updateRhythm(){
     const ok=S.rOk,tot=S.rTot,pass=ok>=Math.ceil(tot*.7);
     faceT=1.6;faceExp=pass?'cheer':'silly';pass?sfx.yes():sfx.no();
     $('#qtext').textContent=`${ok} colpi a tempo su ${tot}.`;
-    hideLater(2200);S.rDone=true;
+    hideLater(2200);S.rDone=true;S.log.push({quando:new Date().toISOString(),chiave:'ritmo:battuta',tipo:'ritmo',argomento:'Ritmo',esito:pass,ms:0});
   }
 }
 
@@ -1004,6 +1121,6 @@ function loop(now){
   update(dt);draw();requestAnimationFrame(loop);
 }
 $('#padset').checked=Avatar.cfg.pad;$('#padset').onchange=e=>Avatar.setPad(e.target.checked);
-frameNew();build();resize();startScreen();requestAnimationFrame(loop);
+frameNew();build();resize();boot();requestAnimationFrame(loop);
 setInterval(()=>{if(state==='play'&&mode==='run')hudUpdate()},500);
 </script>
