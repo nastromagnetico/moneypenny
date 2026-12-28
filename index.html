@@ -1,5 +1,12 @@
-<title>Sergente Moneypenny Stazione v13</title>
+<title>Sergente Moneypenny Stazione v14</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0d2230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="Prototipo di gioco musicale per ragazzi delle medie: una corsa in pseudo-3D su tre corsie in una stazione ferroviaria, in stile endless runner. Si raccolgono note, si sceglie la corsia della risposta giusta ai cancelli con domande di teoria e si battono i colpi a tempo su un ritmo. Simile a Subway Surfers, con grafica a colori piatti disegnata in canvas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800&display=swap">
 <style>
@@ -102,9 +109,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
 .btn.fr{min-height:52px}.btn.primary.fr{min-height:58px;color:var(--brassink)}.cm-btn.cm-primary.fr{color:var(--brassink)}
 .btn.small.fr{min-height:54px}
 :root.readable .fr{font-family:var(--fb);letter-spacing:0}
-.memcard{position:absolute;left:50%;top:27%;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center;background:rgba(13,34,48,.94);pointer-events:none;animation:mpop .5s ease-out;z-index:4;padding:6px 26px 10px!important}
-.memcard small{display:block;font:800 14px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
-.memcard b{display:block;font:800 clamp(36px,11vw,58px)/1.1 var(--fd);color:#fff;overflow-wrap:normal;white-space:nowrap}
+.memcard{position:absolute;left:50%;top:27%;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center;background:rgba(13,34,48,.5);pointer-events:none;animation:mpop .5s ease-out;z-index:4;padding:4px 20px 7px!important;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.memcard small{display:block;font:800 12px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.memcard b{display:block;font:800 clamp(30px,9.5vw,50px)/1.1 var(--fd);color:#fff;overflow-wrap:normal;white-space:nowrap}
 @keyframes mpop{0%{transform:translateX(-50%) scale(.4);opacity:0}70%{transform:translateX(-50%) scale(1.08);opacity:1}100%{transform:translateX(-50%) scale(1)}}
 .stage.rmiss::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;box-shadow:inset 0 0 0 7px rgba(255,70,50,.95),inset 0 0 110px 24px rgba(255,40,30,.6);animation:rmf .5s ease-out forwards}
 @keyframes rmf{0%{opacity:1}100%{opacity:0}}
@@ -134,7 +141,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be3ff;outline-offse
 
 <div class="app">
 <header class="top">
-  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 13 · 27 dicembre 2026, ore 19:04</small></div>
+  <div class="brand">Sergente Moneypenny<small>Stazione Solfeggio · Versione 14 · 27 dicembre 2026, ore 19:47</small></div>
   <button class="btn" id="bset" type="button" aria-expanded="false">Impostazioni</button>
 </header>
 <div class="settings" id="settings" hidden>
@@ -706,19 +713,20 @@ function numWrong(v){
   return [...out]}
 function memQ(m){
   const w=m.kind==='w',val=m.val,wr=w?shuffle(WORDS80.filter(x=>x!==val)).slice(0,2):numWrong(val);
-  const q=mk(w?'Qual era la parola da ricordare?':'Qual era il numero da ricordare?',val,wr,null,`Era «${val}».`);q.mem=true;return tag(q,'memoria:'+(w?'parola':'numero'),'Memoria')}
+  const q=mk(w?'Qual era la parola da ricordare?':'Qual era il numero da ricordare?',val,wr,null,`Era «${val}».`);q.mem=true;q.memRef=m;return tag(q,'memoria:'+(w?'parola':'numero'),'Memoria')}
 let memTok=0;
 function showMem(m){
-  if(m.shown)return;m.shown=true;const el=$('#mem'),tok=++memTok;
-  el.innerHTML=`<small>Ricorda</small><b style="font-size:${Math.min(58,Math.floor(250/(m.val.length*.58)))}px">${esc(m.val)}</b>`;frameOne(el);el.hidden=false;
+  if(m.shown)return;m.shown=true;m.seenMs=0;m.t0=Date.now();memCur=m;const el=$('#mem'),tok=++memTok;
+  el.innerHTML=`<small>Ricorda</small><b style="font-size:${Math.min(50,Math.floor(230/(m.val.length*.58)))}px">${esc(m.val)}</b>`;frameOne(el);el.hidden=false;
   sfx.board(4);announce('Ricorda: '+m.val);
-  setTimeout(()=>{if(tok===memTok)el.hidden=true},set.extra?5200:3600);
 }
-function hideMem(){memTok++;$('#mem').hidden=true}
+let memCur=null;
+function hideMem(){if(memCur){memCur.seenMs=(memCur.seenMs||0)+Date.now()-memCur.t0;memCur=null}memTok++;$('#mem').hidden=true}
 
 /* ---------- avvio e fine ---------- */
+function schermoIntero(){try{const d=document,e=d.documentElement;if(!d.fullscreenElement&&!d.webkitFullscreenElement){const r=e.requestFullscreen||e.webkitRequestFullscreen;if(r){const p=r.call(e,{navigationUI:'hide'});p&&p.catch&&p.catch(()=>{})}}}catch(e){}}
 function newRun(){
-  hideMem();frameAll();
+  schermoIntero();hideMem();frameAll();
   Avatar.warm('b','run','happy',16);build();dist=0;sf=1;bump=0;lanePos=laneTarget=1;mode='run';rh=null;particles=[];halos=[];faceT=0;
   S={t0:Date.now(),log:[],coins:0,gates:gates.map(()=>null),rOk:0,rTot:0,rDone:false};curGate=null;boostT=0;bf=1;lastBn=0;flashN=-1;$('#boost').hidden=true;$('#fact').hidden=true;$('#qbox').classList.remove('read');
   hudUpdate();$('#screen').hidden=true;$('#qbox').hidden=true;$('#pad').hidden=true;$('#big').textContent='';
@@ -738,7 +746,7 @@ function endRun(){
   state='end';$('#qbox').hidden=true;$('#pad').hidden=true;ctlShow();faceT=99;faceExp='cheer';sfx.yes();
   const g=S.gates.slice(0,3).filter(x=>x).length;hideMem();refillWords();salvaCorsa(g);
   const s=$('#screen');s.hidden=false;
-  s.innerHTML=`<div class="card"><h2>Fine della corsa</h2><p>Cancelli giusti: <b>${g} su 3</b><br>Colpi a tempo: <b>${S.rOk} su ${S.rTot}</b><br>${MEMS.map((m,i)=>`Memoria: <b>${S.gates[3+i]?'giusta':'sbagliata'}</b> (era «${esc(m.val)}»)<br>`).join('')}Note raccolte: <b>${S.coins}</b></p><div class="row"><button class="btn primary" id="again" type="button">Corri ancora</button><button class="btn" id="chg2" type="button">Cambia avatar</button>${PROFILO?'<button class="btn" id="diary2" type="button">Il mio diario</button>':''}</div></div>`;
+  s.innerHTML=`<div class="card"><h2>Fine della corsa</h2><p>Cancelli giusti: <b>${g} su 3</b><br>Colpi a tempo: <b>${S.rOk} su ${S.rTot}</b><br>${MEMS.map((m,i)=>`Memoria: <b>${m.skipped?'saltata':S.gates[3+i]?'giusta':'sbagliata'}</b> (era «${esc(m.val)}»)<br>`).join('')}Note raccolte: <b>${S.coins}</b></p><div class="row"><button class="btn primary" id="again" type="button">Corri ancora</button><button class="btn" id="chg2" type="button">Cambia avatar</button>${PROFILO?'<button class="btn" id="diary2" type="button">Il mio diario</button>':''}</div></div>`;
   if(PROFILO)$('#diary2').onclick=()=>diaryScreen(endRun);
   $('#chg2').onclick=()=>Avatar.open(()=>{state='start';startScreen()});$('#again').onclick=newRun;$('#again').focus({preventScroll:true});
   say(g===3&&S.rOk>=Math.ceil(S.rTot*.7)?'Rapporto: percorso perfetto. Disciplina e cuore.':'Rapporto: bella corsa. Un altro giro e migliori.');
@@ -791,7 +799,7 @@ function uuid(){try{return crypto.randomUUID()}catch(e){return 's'+Date.now().to
 function salvaCorsa(g){
   if(!ONLINE||!PROFILO||S.saved)return;S.saved=true;
   const coda=LS('sm_coda')||[];
-  coda.push({sessione:{id:uuid(),inizio:new Date(S.t0).toISOString(),durata_s:Math.round((Date.now()-S.t0)/1000),mondo:'Stazione Solfeggio',punti:S.coins,cancelli_giusti:g,ritmo_ok:S.rOk,ritmo_tot:S.rTot,versione:'13'},risposte:S.log.slice()});
+  coda.push({sessione:{id:uuid(),inizio:new Date(S.t0).toISOString(),durata_s:Math.round((Date.now()-S.t0)/1000),mondo:'Stazione Solfeggio',punti:S.coins,cancelli_giusti:g,ritmo_ok:S.rOk,ritmo_tot:S.rTot,versione:'14'},risposte:S.log.slice()});
   LS('sm_coda',coda);flushCoda()}
 let sending=false;
 async function flushCoda(){
@@ -980,6 +988,7 @@ let readEnd=0,readLen=20,curGate=null,hideTok=0;
 function hideLater(ms){const t=hideTok;setTimeout(()=>{if(t===hideTok&&state==='play'&&mode==='run'&&!(curGate&&curGate.phase===1))$('#qbox').hidden=true},ms)}
 function endBoost(){boostT=0;$('#boost').hidden=true}
 function showGate(g){
+  hideMem();if(g.q.mem&&g.q.memRef&&!((g.q.memRef.seenMs||0)>=1500)){g.q.memRef.skipped=true;g.q=ripQ(()=>pick([qFamily,qGlyph,qEng,qHist])(),new Set())}
   g.t0=Date.now();curGate=g;hideTok++;hideMem();endBoost();const q=$('#qbox');q.hidden=false;q.classList.add('read');$('#fact').hidden=true;$('#qtext').textContent=g.q.text;
   const c=$('#chips');c.innerHTML='';
   g.q.opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.i=i;b.innerHTML=symSVG(i,22)+o.html;b.setAttribute('aria-label',`Corsia ${i+1}, ${LANENAME[i]}`);b.onpointerdown=e=>{e.preventDefault();setLane(i)};c.append(b)});
@@ -1063,6 +1072,7 @@ function update(dt){
   lanePos+=(laneTarget-lanePos)*Math.min(1,dt*12);
   if(faceT>0)faceT-=dt;
   if(!S.rDone&&mode==='run'&&dist>=RHYZ)rhythmIntro();
+  if(memCur&&dist>=memCur.at+(set.extra?52:40))hideMem();
   MEMS.forEach(m=>{if(!m.shown&&mode==='run'&&dist>=m.at&&!(curGate&&curGate.phase===1))showMem(m)});
   if(mode==='rhythm')updateRhythm();
   for(const it of items){
